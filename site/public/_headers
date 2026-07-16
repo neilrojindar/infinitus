@@ -1,0 +1,16 @@
+# Cloudflare Pages defaults unhashed files to max-age=0, must-revalidate, which would
+# re-fetch the 2MB hero video on every visit. Vite's own /assets/* files are content-
+# hashed and already cached hard by Pages; these are not, so they need this.
+#
+# 30 days, not the usual 1-year immutable: these filenames carry no content hash, so a
+# year would strand repeat visitors on a stale video if it's ever replaced. If you do
+# swap the video, rename it (hero-v2.mp4) and update App.tsx.
+
+/hero.mp4
+  Cache-Control: public, max-age=2592000
+
+/hero-poster.jpg
+  Cache-Control: public, max-age=2592000
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
